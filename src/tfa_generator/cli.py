@@ -32,7 +32,6 @@ class CLI:
         self.args = self.parser.parse_args(args)
         self.create_data_file()
         self.prompt_for_secrets()
-        print("the end")
 
     def create_data_file(self):
         if 'subcmd' not in dir(self.args):
@@ -168,6 +167,10 @@ class CLI:
             self.__passphrase = pp1
 
     def execute(self):
+        if self.args.showVersion:
+            self._show_version()
+            return
+
         if self.args.subcmd not in ('add', 'generate'):
             print("'{0}' is not implemented.".format(self.args.subcmd))
             return
@@ -272,6 +275,7 @@ class CLI:
                 cd_to_calc = cds_to_calc[target_idx]
             else:
                 cd_to_calc = None
+                keep_going = False
             print()
 
             if cd_to_calc is None:
@@ -318,6 +322,10 @@ class CLI:
                 re_text.append(c)
         re_text.append('$')
         return "".join(re_text)
+
+    def _show_version(self):
+        import tfa_generator
+        print("tfa-generator version {0}".format(tfa_generator.__version__))
 
 
 def main():

@@ -6,8 +6,8 @@ def authenticator_argparser():
     epilog_width = 78
 
     parser = argparse.ArgumentParser(
-        description="Run or manage HOTP/TOTP calculations",
-        prog='authenticator'
+        description="Run or manage HOTP calculations",
+        prog='tfa-gen'
     )
     parser.add_argument(
         '--version', dest='showVersion', action='store_true',
@@ -21,15 +21,15 @@ def authenticator_argparser():
     sp_add = subparsers.add_parser(
         'add',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        help="add a HOTP/TOTP configuration",
+        help="add a HOTP configuration",
         description=textwrap.fill(
-            "Add a new HOTP/TOTP configuration",
+            "Add a new HOTP configuration",
             width=epilog_width
         )
     )
     sp_add.add_argument(
         'clientIdToAdd', action='store',
-        help="a unique identifier for the HOTP/TOTP configuration"
+        help="a unique identifier for the HOTP configuration"
     )
     sp_add.add_argument(
         '--length', type=int, dest='passwordLength', action='store',
@@ -44,15 +44,15 @@ def authenticator_argparser():
     sp_gen = subparsers.add_parser(
         'generate', aliases=['gen'],
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        help="generate passwords for one or more HOTP/TOTP configurations",
+        help="generate passwords for one or more HOTP configurations",
         description=textwrap.fill(
-            "Generate passwords for one or more HOTP/TOTP",
+            "Generate passwords for one or more HOTP",
             width=epilog_width)
     )
     sp_gen.add_argument(
         'clientIdPattern', action='store', nargs='?', default='',
         help="wildcard pattern to match the client IDs of one or " +
-             "more HOTP/TOTP configurations"
+             "more HOTP configurations"
     )
     sp_gen.add_argument(
         '-e', '--regex', dest='patternIsRegex', action='store_true',
