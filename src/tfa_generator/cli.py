@@ -318,3 +318,11 @@ class CLI:
                 re_text.append(c)
         re_text.append('$')
         return "".join(re_text)
+
+
+def main():
+    m = CLI(sys.argv[1:])
+    m.execute()
+
+if __name__ == "__main__":
+    main()
